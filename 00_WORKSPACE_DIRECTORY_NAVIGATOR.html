@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taarmi Operations — Workspace Directory Navigator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#F0F9FF',
+              100: '#E0F2FE',
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#0284C7',
+            },
+            dark: {
+              950: '#05070B',
+              900: '#080C14',
+              850: '#0D1424',
+              800: '#141E33',
+              700: '#1F2C47',
+              600: '#334366'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #05070B;
+      color: #E2E8F0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .glass-card {
+      background: rgba(13, 20, 36, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -10px rgba(14, 165, 233, 0.15);
+    }
+    .filter-btn.active {
+      background: #0284C7;
+      color: #FFFFFF;
+      border-color: #38BDF8;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080C14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1F2C47;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334366;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="border-b border-white/10 bg-dark-900/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-brand-400 flex items-center justify-center font-bold text-dark-950 text-lg shadow-lg shadow-brand-500/20">
+          🏢
+        </div>
+        <div>
+          <h1 class="text-base font-bold text-white tracking-tight flex items-center gap-2">
+            Taarmi Office Workspace
+            <span class="text-xs px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/20 font-mono">Clean V2</span>
+          </h1>
+          <p class="text-xs text-slate-400">Master Directory & Architecture Explorer</p>
+        </div>
+      </div>
+
+      <!-- Live Service Indicators -->
+      <div class="flex items-center space-x-4">
+        <a href="http://localhost:4000/00_DASHBOARD_PORTAL.html" target="_blank" class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500/20 transition">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-xs font-medium text-emerald-300">Port 4000 (Jarvis Server)</span>
+        </a>
+        <div class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-purple-500/10 border border-purple-500/20">
+          <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+          <span class="text-xs font-medium text-purple-300">Port 4005 (Sheru Server)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Metric Strip -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-white/5">
+      <div>
+        <h2 class="text-3xl font-extrabold text-white tracking-tight">Structured Workspace Directory</h2>
+        <p class="text-sm text-slate-400 mt-1 max-w-2xl">
+          Everything is organized into intuitive, self-explanatory categories. Search, browse, and access catalog flat files, 9-slot image suites, live dashboards, and autonomous daemons instantly.
+        </p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="README.md" class="px-4 py-2 rounded-lg bg-dark-800 hover:bg-dark-700 border border-white/10 text-sm font-medium text-slate-200 transition flex items-center gap-2">
+          <span>📖</span> Read README.md
+        </a>
+        <a href="product_images/README.md" class="px-4 py-2 rounded-lg bg-dark-800 hover:bg-dark-700 border border-white/10 text-sm font-medium text-slate-200 transition flex items-center gap-2">
+          <span>📸</span> Product Images Guide
+        </a>
+      </div>
+    </div>
+
+    <!-- Quick Stats Strip -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
+      <div class="glass-card p-4 rounded-xl">
+        <div class="text-xs font-medium text-slate-400 uppercase tracking-wider">Catalog & Flat Files</div>
+        <div class="text-2xl font-bold text-white mt-1">21 Files</div>
+        <div class="text-xs text-brand-400 mt-0.5">Baskets, Trays & Ribbons</div>
+      </div>
+      <div class="glass-card p-4 rounded-xl">
+        <div class="text-xs font-medium text-slate-400 uppercase tracking-wider">Product Imagery</div>
+        <div class="text-2xl font-bold text-white mt-1">4,600+ Photos</div>
+        <div class="text-xs text-emerald-400 mt-0.5">100% Amazon A10 Formatted</div>
+      </div>
+      <div class="glass-card p-4 rounded-xl">
+        <div class="text-xs font-medium text-slate-400 uppercase tracking-wider">Live Web Dashboards</div>
+        <div class="text-2xl font-bold text-white mt-1">42 Portals</div>
+        <div class="text-xs text-purple-400 mt-0.5">Port 4000 & GitHub Pages</div>
+      </div>
+      <div class="glass-card p-4 rounded-xl">
+        <div class="text-xs font-medium text-slate-400 uppercase tracking-wider">AI Floor Fleet</div>
+        <div class="text-2xl font-bold text-white mt-1">6 Agents</div>
+        <div class="text-xs text-amber-400 mt-0.5">god, chotu, pam, rex, toby</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search & Filter Controls -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+      <!-- Search Input -->
+      <div class="relative flex-1">
+        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </div>
+        <input 
+          type="text" 
+          id="searchInput" 
+          placeholder="Search folders, descriptions, or file types (e.g. pink, flat file, wedding, ppc, daemon, logs)..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition"
+        >
+      </div>
+
+      <!-- Result Count -->
+      <div id="resultCount" class="text-xs font-mono text-slate-400 self-center">
+        Showing all 28 directories
+      </div>
+    </div>
+
+    <!-- Category Filter Chips -->
+    <div class="flex flex-wrap gap-2 mt-4" id="filterChips">
+      <button class="filter-btn active px-3 py-1.5 rounded-lg border border-white/10 text-xs font-medium text-slate-300 hover:border-brand-500 transition" data-cat="all">All Folders</button>
+      <button class="filter-btn px-3 py-1.5 rounded-lg border border-white/10 text-xs font-medium text-slate-300 hover:border-brand-500 transition" data-cat="catalog">🛍️ Catalog & Listings</button>
+      <button class="filter-btn px-3 py-1.5 rounded-lg border border-white/10 text-xs font-medium text-slate-300 hover:border-brand-500 transition" data-cat="images">📸 Product Images</button>
+      <button class="filter-btn px-3 py-1.5 rounded-lg border border-white/10 text-xs font-medium text-slate-300 hover:border-brand-500 transition" data-cat="dashboards">📊 Live Dashboards</button>
+      <button class="filter-btn px-3 py-1.5 rounded-lg border border-white/10 text-xs font-medium text-slate-300 hover:border-brand-500 transition" data-cat="engine">⚙️ Backend & Launchers</button>
+      <button class="filter-btn px-3 py-1.5 rounded-lg border border-white/10 text-xs font-medium text-slate-300 hover:border-brand-500 transition" data-cat="agents">🤖 AI Fleet & Hive</button>
+      <button class="filter-btn px-3 py-1.5 rounded-lg border border-white/10 text-xs font-medium text-slate-300 hover:border-brand-500 transition" data-cat="intelligence">📈 Intelligence & Data</button>
+      <button class="filter-btn px-3 py-1.5 rounded-lg border border-white/10 text-xs font-medium text-slate-300 hover:border-brand-500 transition" data-cat="storage">🗄️ Storage & Archive</button>
+    </div>
+  </section>
+
+  <!-- Directory Cards Grid -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1">
+    <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Injected by JavaScript below -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-dark-900/50 py-6 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+      <div>Taarmi Amazon Office • Governed by Autonomous Agent Protocol</div>
+      <div class="flex items-center space-x-6">
+        <a href="LIVE_DASHBOARDS/00_DASHBOARD_PORTAL.html" class="hover:text-brand-400 transition">Master Portal</a>
+        <a href="LIVE_DASHBOARDS/BANK_EXPENSES_INTELLIGENCE.html" class="hover:text-brand-400 transition">HDFC Expense Intelligence</a>
+        <a href="hive/board.md" class="hover:text-brand-400 transition">Office Board</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const directories = [
+      // 🛍️ CATALOG & LISTINGS
+      {
+        name: "Listings",
+        category: "catalog",
+        catLabel: "🛍️ Catalog & Listings",
+        badge: "94 files • 2.9 MB",
+        desc: "Complete ready-to-copy listing packages (titles ≤75 chars, bullet points, 5x249B search term banks) for Wedding Season, Trays, Baskets, and Ribbons.",
+        path: "Listings/",
+        action: "Open Listings",
+        icon: "📝"
+      },
+      {
+        name: "listing Excel files",
+        category: "catalog",
+        catLabel: "🛍️ Catalog & Listings",
+        badge: "21 files • 25.7 MB",
+        desc: "Master Amazon flat file feeds (.xlsm, .xlsx) for size & variation uploads, including BASKET_TRAY.xlsm, TRAY_OPP_EXPLORER, and pristine empty templates.",
+        path: "listing Excel files/",
+        action: "Open Flat Files",
+        icon: "📊"
+      },
+
+      // 📸 PRODUCT IMAGES
+      {
+        name: "product_images",
+        category: "images",
+        catLabel: "📸 Product Images",
+        badge: "4,600+ files • 2.8 GB",
+        desc: "Centralized product imagery repository: Official Rani Pink baskets (1,622 files), 10x10 large pink (209 files), 30 tray bulk upload, clean SKU matches, and AI renders.",
+        path: "product_images/",
+        action: "Browse Photo Suites",
+        icon: "🖼️"
+      },
+      {
+        name: "3D_models",
+        category: "images",
+        catLabel: "📸 Product Images",
+        badge: "3 files • 8.2 MB",
+        desc: "High-fidelity 3D GLB models of cotton rope baskets, served directly by the Port 4000 interactive 3D viewer (/RED_BASKET_3D_VIEWER.html).",
+        path: "3D_models/",
+        action: "View 3D Assets",
+        icon: "🧊"
+      },
+      {
+        name: "listing_images",
+        category: "images",
+        catLabel: "📸 Product Images",
+        badge: "20 files • 7.5 MB",
+        desc: "Core static listing images and visual previews served directly through Port 4000 for high-performance dashboard rendering.",
+        path: "listing_images/",
+        action: "Open Listing Images",
+        icon: "✨"
+      },
+      {
+        name: "ASSETS",
+        category: "images",
+        catLabel: "📸 Product Images",
+        badge: "7 files • 1.1 MB",
+        desc: "Master brand assets, high-resolution vector logos, brand typography, and visual brand identity guidelines for Taarmi and Alet.",
+        path: "ASSETS/",
+        action: "Open Assets",
+        icon: "🎨"
+      },
+
+      // 📊 LIVE DASHBOARDS
+      {
+        name: "LIVE_DASHBOARDS",
+        category: "dashboards",
+        catLabel: "📊 Live Dashboards",
+        badge: "198 files • 83.3 MB",
+        desc: "Production web dashboard suite running live on Port 4000 and deployed to GitHub Pages (00_DASHBOARD_PORTAL, Bank Expense Intelligence, PPC, Inventory).",
+        path: "LIVE_DASHBOARDS/",
+        action: "Explore Dashboards",
+        icon: "🌐"
+      },
+      {
+        name: "public_dashboards",
+        category: "dashboards",
+        catLabel: "📊 Live Dashboards",
+        badge: "21 files • 6.5 MB",
+        desc: "Exported public-ready static dashboard bundles prepared for cloud distribution or standalone offline viewing.",
+        path: "public_dashboards/",
+        action: "Open Public Dashboards",
+        icon: "🚀"
+      },
+
+      // ⚙️ BACKEND & LAUNCHERS
+      {
+        name: "launchers",
+        category: "engine",
+        catLabel: "⚙️ Backend & Launchers",
+        badge: "10 scripts",
+        desc: "1-click batch (.bat) and VBScript (.vbs) controllers to start, stop, and restart Jarvis (Port 4000), Sheru (Port 4005), and the 24/7 Reddit Growth daemon.",
+        path: "launchers/",
+        action: "Open Launchers",
+        icon: "⚡"
+      },
+      {
+        name: "engine",
+        category: "engine",
+        catLabel: "⚙️ Backend & Launchers",
+        badge: "285 files • 7.5 MB",
+        desc: "Core Node.js backend infrastructure: jarvis_server.js, biodata_standalone_server.js, WhatsApp Baileys bridges, headless Reddit poster, and 𝕏 daemons.",
+        path: "engine/",
+        action: "Inspect Engine Code",
+        icon: "⚙️"
+      },
+      {
+        name: "scripts",
+        category: "engine",
+        catLabel: "⚙️ Backend & Launchers",
+        badge: "32 files • 0.7 MB",
+        desc: "Automation utilities: flat-file column injectors, SKU image renamers, account connection scripts, and system maintenance utilities.",
+        path: "scripts/",
+        action: "View Scripts",
+        icon: "🛠️"
+      },
+      {
+        name: "logs",
+        category: "engine",
+        catLabel: "⚙️ Backend & Launchers",
+        badge: "6 log files • 1.6 MB",
+        desc: "Real-time execution logs, boot events, server errors, and daemon transaction traces for Port 4000 and 4005 services.",
+        path: "logs/",
+        action: "View Server Logs",
+        icon: "📜"
+      },
+
+      // 🤖 AI FLEET & HIVE
+      {
+        name: "hive",
+        category: "agents",
+        catLabel: "🤖 AI Fleet & Hive",
+        badge: "4,630 files • 181.9 MB",
+        desc: "Munder Difflin autonomous agent floor: active workspaces for god (orchestrator), chotu, pam (SEO), rex (PPC), toby, protocol, board.md, and tasks.json.",
+        path: "hive/",
+        action: "Open Agent Hive",
+        icon: "🐝"
+      },
+      {
+        name: ".agents",
+        category: "agents",
+        catLabel: "🤖 AI Fleet & Hive",
+        badge: "597 files • 11.2 MB",
+        desc: "Enterprise skill packages, agent configurations, behavioral guidelines, and automated subagent execution hooks.",
+        path: ".agents/",
+        action: "View Agent Skills",
+        icon: "🧠"
+      },
+      {
+        name: "palace",
+        category: "agents",
+        catLabel: "🤖 AI Fleet & Hive",
+        badge: "13 files • 32.6 MB",
+        desc: "Active MemPalace semantic vector search database, indexing office memories, decisions, and knowledge across all agent sessions.",
+        path: "palace/",
+        action: "Inspect Memory Store",
+        icon: "🏛️"
+      },
+
+      // 📈 INTELLIGENCE & DATA
+      {
+        name: "data",
+        category: "intelligence",
+        catLabel: "📈 Intelligence & Data",
+        badge: "14k files • 1.7 GB",
+        desc: "Master business databases, including 3-BMG_Sent_Data.xlsx, CRM records, Google Sheet synchronization stores, and credential backups.",
+        path: "data/",
+        action: "Open Data Directory",
+        icon: "💾"
+      },
+      {
+        name: "research",
+        category: "intelligence",
+        catLabel: "📈 Intelligence & Data",
+        badge: "114 files • 3.8 MB",
+        desc: "PPC search term intelligence reports, competitor price scrapings, festive keyword harvest, and Indian Wedding Season dossiers.",
+        path: "research/",
+        action: "View Research Dossiers",
+        icon: "🔬"
+      },
+      {
+        name: "output",
+        category: "intelligence",
+        catLabel: "📈 Intelligence & Data",
+        badge: "885 files • 373.8 MB",
+        desc: "Historical campaign flat files, graduation strategies, storefront audit packages, and catalog pricing exports.",
+        path: "output/",
+        action: "Browse Outputs",
+        icon: "📦"
+      },
+      {
+        name: "second_brain",
+        category: "intelligence",
+        catLabel: "📈 Intelligence & Data",
+        badge: "17 files • 0.2 MB",
+        desc: "Executive Polymath OS documentation, personal knowledge graphs, canonical founder profile, and organizational charts.",
+        path: "second_brain/",
+        action: "Open Second Brain",
+        icon: "💡"
+      },
+      {
+        name: "docs",
+        category: "intelligence",
+        catLabel: "📈 Intelligence & Data",
+        badge: "6 files • 0.05 MB",
+        desc: "System documentation, PPC training manuals, clean-slate advertising strategies, and morning briefings.",
+        path: "docs/",
+        action: "Read Docs",
+        icon: "📚"
+      },
+
+      // 🗄️ STORAGE & ARCHIVE
+      {
+        name: "downloads",
+        category: "storage",
+        catLabel: "🗄️ Storage & Archive",
+        badge: "223 files • 34.7 MB",
+        desc: "Intake pipeline for newly received bank statements, supplier PDF catalogs, and external seller central reports.",
+        path: "downloads/",
+        action: "View Downloads",
+        icon: "📥"
+      },
+      {
+        name: "raw_reference_data",
+        category: "storage",
+        catLabel: "🗄️ Storage & Archive",
+        badge: "568 files • 620.6 MB",
+        desc: "Raw competitor listing captures, unformatted Amazon Search Term Excel dumps, and supplier specification sheets.",
+        path: "raw_reference_data/",
+        action: "Open Reference Data",
+        icon: "🗃️"
+      },
+      {
+        name: "scratch",
+        category: "storage",
+        catLabel: "🗄️ Storage & Archive",
+        badge: "343 files • 58.3 MB",
+        desc: "Sandbox for testing one-off scripts, OCR page extraction, duplicate analysis reports, and transaction classifiers.",
+        path: "scratch/",
+        action: "Open Scratch Pad",
+        icon: "🧪"
+      },
+      {
+        name: "archive",
+        category: "storage",
+        catLabel: "🗄️ Storage & Archive",
+        badge: "7.7k files • 212.1 MB",
+        desc: "Safe cold-storage for decommissioned legacy files, duplicate format versions, old zip bundles, and legacy memory caches.",
+        path: "archive/",
+        action: "Browse Archive",
+        icon: "📦"
+      },
+      {
+        name: "auth_info_baileys",
+        category: "engine",
+        catLabel: "⚙️ Backend & Launchers",
+        badge: "WhatsApp Auth Store",
+        desc: "Multi-device credentials store for the Port 4000 Jarvis WhatsApp Bot (+91 80058 90986). Protected system folder.",
+        path: "auth_info_baileys/",
+        action: "Inspect Auth Info",
+        icon: "🔐"
+      },
+      {
+        name: "auth_info_biodata",
+        category: "engine",
+        catLabel: "⚙️ Backend & Launchers",
+        badge: "WhatsApp Auth Store",
+        desc: "Isolated WhatsApp credentials store for the Port 4005 Sheru Biodata Bot (+91 93518 34503). Protected system folder.",
+        path: "auth_info_biodata/",
+        action: "Inspect Auth Info",
+        icon: "🔐"
+      },
+      {
+        name: "media",
+        category: "images",
+        catLabel: "📸 Product Images",
+        badge: "23 files • 1.2 MB",
+        desc: "Audio test clips, Jarvis sound bites, and voice assets utilized by the Port 4000 Whisper voice console.",
+        path: "media/",
+        action: "Open Media Assets",
+        icon: "🎵"
+      },
+      {
+        name: "roster-backups",
+        category: "agents",
+        catLabel: "🤖 AI Fleet & Hive",
+        badge: "72 files • 1.7 MB",
+        desc: "Automated snapshot backups of the Munder Difflin multi-agent floor roster and conversation states.",
+        path: "roster-backups/",
+        action: "View Roster Backups",
+        icon: "🛡️"
+      }
+    ];
+
+    const cardsGrid = document.getElementById('cardsGrid');
+    const searchInput = document.getElementById('searchInput');
+    const resultCount = document.getElementById('resultCount');
+    const filterChips = document.getElementById('filterChips');
+
+    let currentFilter = 'all';
+    let searchQuery = '';
+
+    function renderCards() {
+      const q = searchQuery.toLowerCase().trim();
+      const filtered = directories.filter(d => {
+        const matchesCategory = (currentFilter === 'all') || (d.category === currentFilter);
+        const matchesSearch = !q || 
+          d.name.toLowerCase().includes(q) || 
+          d.desc.toLowerCase().includes(q) || 
+          d.catLabel.toLowerCase().includes(q) || 
+          d.badge.toLowerCase().includes(q);
+        return matchesCategory && matchesSearch;
+      });
+
+      resultCount.textContent = `Showing ${filtered.length} of ${directories.length} directories`;
+
+      if (filtered.length === 0) {
+        cardsGrid.innerHTML = `
+          <div class="col-span-full py-16 text-center text-slate-500">
+            <div class="text-4xl mb-3">🔍</div>
+            <div class="text-base font-semibold text-slate-300">No matching directories found</div>
+            <div class="text-xs text-slate-500 mt-1">Try searching for keywords like "pink", "listing", "ppc", "daemon", or "flat file"</div>
+          </div>
+        `;
+        return;
+      }
+
+      cardsGrid.innerHTML = filtered.map(d => `
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-center space-x-2.5">
+                <span class="text-2xl">${d.icon}</span>
+                <div>
+                  <h3 class="text-base font-bold text-white group-hover:text-brand-400 transition font-mono tracking-tight">${d.name}</h3>
+                  <span class="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">${d.catLabel}</span>
+                </div>
+              </div>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-dark-800 text-slate-300 border border-white/5 whitespace-nowrap">${d.badge}</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed mb-4">${d.desc}</p>
+          </div>
+
+          <div class="pt-3 border-t border-white/5 flex items-center justify-between gap-2 mt-auto">
+            <span class="text-[11px] font-mono text-slate-500 truncate" title="${d.path}">./${d.path}</span>
+            <a href="${d.path}" class="px-3 py-1.5 rounded-lg bg-brand-500/10 hover:bg-brand-500/20 text-brand-400 border border-brand-500/20 text-xs font-medium transition flex items-center gap-1.5 whitespace-nowrap">
+              <span>${d.action}</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    filterChips.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      filterChips.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.cat;
+      renderCards();
+    });
+
+    // Initial render
+    renderCards();
+  </script>
+</body>
+</html>
