@@ -288,6 +288,8 @@
     </form>
   </div>
 
+  <div style="text-align:center; margin-top:16px;"><a href="index.html" style="color:#94a3b8; font-size:0.8rem; text-decoration:none; margin-right:16px;">&larr; Master Portal</a> | <a href="X_ACCOUNT_COMMAND_CENTER.html" style="color:#38bdf8; font-size:0.8rem; text-decoration:none; margin-left:16px;">&larr; X Command Center</a></div>
+
   <div id="statusMsg" class="status-msg"></div>
 
   <div class="security-note">
@@ -329,7 +331,7 @@
         msg.style.color = '#10b981';
         msg.innerText = `🎉 Successfully connected as ${handle}! Autonomous posting is now 100% ACTIVE.`;
         btn.innerText = '✅ Activated!';
-        setTimeout(() => { window.location.href = '/x'; }, 1500);
+        setTimeout(() => { window.location.href = "X_ACCOUNT_COMMAND_CENTER.html"; }, 1500);
       } else {
         msg.style.color = '#f43f5e';
         msg.innerText = `❌ Error: ${data.error || 'Failed to save token'}`;
@@ -368,7 +370,7 @@
               clearInterval(pollTimer);
               msg.style.color = '#10b981';
               msg.innerText = `🎉 Successfully paired! Account is now ACTIVE.`;
-              setTimeout(() => { window.location.href = '/x'; }, 1500);
+              setTimeout(() => { window.location.href = "X_ACCOUNT_COMMAND_CENTER.html"; }, 1500);
             }
           } catch(e) {}
         }, 2000);
@@ -411,7 +413,7 @@
         msg.style.color = '#10b981';
         msg.innerText = `🎉 Successfully connected as ${data.handle}! Autonomous posting is now ACTIVE.`;
         btn.innerText = '✅ Connected & Active!';
-        setTimeout(() => { window.location.href = '/x'; }, 1500);
+        setTimeout(() => { window.location.href = "X_ACCOUNT_COMMAND_CENTER.html"; }, 1500);
       } else {
         msg.style.color = '#f43f5e';
         msg.innerText = `❌ ${data.error || 'Login failed. If X prompted a verification, please use the "Paste Session Token" tab above!'}`;

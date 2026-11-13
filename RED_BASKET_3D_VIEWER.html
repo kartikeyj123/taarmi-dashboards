@@ -79,12 +79,13 @@
     </div>
 
     <div class="flex items-center gap-3">
+      <a href="index.html" class="px-3 py-1.5 rounded-lg bg-[#16161C] hover:bg-[#23232A] border border-[#23232A] text-slate-300 hover:text-white font-bold text-xs transition">&larr; Master Portal</a>
       <div class="flex items-center gap-2 bg-[#16161C] border border-[#23232A] rounded-lg p-1">
         <button id="btn-single" onclick="switchModel('single')" class="px-3 py-1 rounded text-xs font-bold transition bg-[#C62828] text-white shadow">Single Basket</button>
         <button id="btn-2pack" onclick="switchModel('2pack')" class="px-3 py-1 rounded text-xs font-bold transition text-slate-400 hover:text-white">2-Pack Set</button>
         <button id="btn-4pack" onclick="switchModel('4pack')" class="px-3 py-1 rounded text-xs font-bold transition text-slate-400 hover:text-white">4-Pack Set</button>
       </div>
-      <a id="download-glb-btn" href="/models/red_large_square_single.glb" download="red_large_square_single.glb" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-900/30 transition">
+      <a id="download-glb-btn" href="models/red_large_square_single.glb" download="red_large_square_single.glb" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-900/30 transition">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
         Download GLB
       </a>
@@ -144,7 +145,7 @@
       <div class="w-full flex-1 relative min-h-[480px] lg:min-h-[640px]">
         <model-viewer 
           id="basket-viewer"
-          src="/models/red_large_square_single.glb"
+          src="models/red_large_square_single.glb"
           alt="Taarmi Red Large Square Basket 3D Model"
           auto-rotate
           rotation-per-second="18deg"
@@ -257,7 +258,7 @@
 
         <!-- Featured Render Image Preview -->
         <div class="bg-[#0A0A0C] border border-[#1C1C24] rounded-lg overflow-hidden p-2 mb-3 relative group">
-          <img id="main-preview-img" src="/listing_images/red_large_square_2pack.png" alt="Taarmi Red Large Square Basket Render" class="w-full h-48 object-contain rounded bg-white transition group-hover:scale-[1.02]">
+          <img id="main-preview-img" src="listing_images/red_large_square_2pack.png" alt="Taarmi Red Large Square Basket Render" class="w-full h-48 object-contain rounded bg-white transition group-hover:scale-[1.02]">
           <div class="absolute bottom-3 left-3 right-3 flex justify-between items-center bg-[#0C0C10]/80 backdrop-blur px-3 py-1.5 rounded text-[11px] font-mono">
             <span id="preview-caption" class="text-white truncate">red_large_square_2pack.png</span>
             <a id="preview-download-link" href="/listing_images/red_large_square_2pack.png" download="red_large_square_2pack.png" class="text-emerald-400 hover:text-emerald-300 font-bold ml-2">Download</a>
@@ -267,28 +268,28 @@
         <!-- Thumbnails Strip -->
         <div class="grid grid-cols-4 gap-2">
           <button onclick="setPreviewImage('/listing_images/red_large_square_2pack.png', 'red_large_square_2pack.png (Retail Pack)')" class="border border-[#23232A] hover:border-[#C62828] rounded overflow-hidden bg-white p-1 transition">
-            <img src="/listing_images/red_large_square_2pack.png" class="w-full h-12 object-contain" alt="2-Pack">
+            <img src="listing_images/red_large_square_2pack.png" class="w-full h-12 object-contain" alt="2-Pack">
           </button>
           <button onclick="setPreviewImage('/listing_images/red_large_square_single.png', 'red_large_square_single.png (Front Angle)')" class="border border-[#23232A] hover:border-[#C62828] rounded overflow-hidden bg-white p-1 transition">
-            <img src="/listing_images/red_large_square_single.png" class="w-full h-12 object-contain" alt="Single Front">
+            <img src="listing_images/red_large_square_single.png" class="w-full h-12 object-contain" alt="Single Front">
           </button>
           <button onclick="setPreviewImage('/listing_images/red_large_square_dimensions.png', 'red_large_square_dimensions.png (10x10x4 Callout)')" class="border border-[#23232A] hover:border-[#C62828] rounded overflow-hidden bg-white p-1 transition">
-            <img src="/listing_images/red_large_square_dimensions.png" class="w-full h-12 object-contain" alt="Dimensions">
+            <img src="listing_images/red_large_square_dimensions.png" class="w-full h-12 object-contain" alt="Dimensions">
           </button>
           <button onclick="setPreviewImage('/listing_images/red_large_square_lifestyle.png', 'red_large_square_lifestyle.png (Hamper Lifestyle)')" class="border border-[#23232A] hover:border-[#C62828] rounded overflow-hidden bg-white p-1 transition">
-            <img src="/listing_images/red_large_square_lifestyle.png" class="w-full h-12 object-contain" alt="Lifestyle">
+            <img src="listing_images/red_large_square_lifestyle.png" class="w-full h-12 object-contain" alt="Lifestyle">
           </button>
           <button onclick="setPreviewImage('/listing_images/red_large_square_side.png', 'red_large_square_side.png (Handle Detail)')" class="border border-[#23232A] hover:border-[#C62828] rounded overflow-hidden bg-white p-1 transition">
-            <img src="/listing_images/red_large_square_side.png" class="w-full h-12 object-contain" alt="Side">
+            <img src="listing_images/red_large_square_side.png" class="w-full h-12 object-contain" alt="Side">
           </button>
           <button onclick="setPreviewImage('/listing_images/red_large_square_craftsmanship.png', 'red_large_square_craftsmanship.png (Stitching Detail)')" class="border border-[#23232A] hover:border-[#C62828] rounded overflow-hidden bg-white p-1 transition">
-            <img src="/listing_images/red_large_square_craftsmanship.png" class="w-full h-12 object-contain" alt="Craft">
+            <img src="listing_images/red_large_square_craftsmanship.png" class="w-full h-12 object-contain" alt="Craft">
           </button>
           <button onclick="setPreviewImage('/listing_images/red_large_square_features.png', 'red_large_square_features.png (Feature Infographic)')" class="border border-[#23232A] hover:border-[#C62828] rounded overflow-hidden bg-white p-1 transition">
-            <img src="/listing_images/red_large_square_features.png" class="w-full h-12 object-contain" alt="Features">
+            <img src="listing_images/red_large_square_features.png" class="w-full h-12 object-contain" alt="Features">
           </button>
           <button onclick="setPreviewImage('/listing_images/red_large_square_multipurpose.png', 'red_large_square_multipurpose.png (Multipurpose Use)')" class="border border-[#23232A] hover:border-[#C62828] rounded overflow-hidden bg-white p-1 transition">
-            <img src="/listing_images/red_large_square_multipurpose.png" class="w-full h-12 object-contain" alt="Multipurpose">
+            <img src="listing_images/red_large_square_multipurpose.png" class="w-full h-12 object-contain" alt="Multipurpose">
           </button>
         </div>
       </div>
@@ -304,19 +305,19 @@
 
     const models = {
       single: {
-        url: '/models/red_large_square_single.glb',
+        url: 'models/red_large_square_single.glb',
         filename: 'red_large_square_single.glb',
         size: '1,230,688 bytes (1.23 MB)',
         badge: 'Single Basket'
       },
       '2pack': {
-        url: '/models/red_large_square_2pack.glb',
+        url: 'models/red_large_square_2pack.glb',
         filename: 'red_large_square_2pack.glb',
         size: '2,461,308 bytes (2.46 MB)',
         badge: '2-Pack Retail Set'
       },
       '4pack': {
-        url: '/models/red_large_square_pack_of_4.glb',
+        url: 'models/red_large_square_pack_of_4.glb',
         filename: 'red_large_square_pack_of_4.glb',
         size: '4,922,732 bytes (4.92 MB)',
         badge: '4-Pack Tier Set'

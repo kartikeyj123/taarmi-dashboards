@@ -570,7 +570,7 @@
     });
     msg += "👉 Full interactive dashboard: http://localhost:4000/INVENTORY_STOCKOUT_PREDICTOR.html";
 
-    fetch('http://localhost:4000/api/whatsapp/send', {
+    fetch('/api/whatsapp/send', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ text: msg })
