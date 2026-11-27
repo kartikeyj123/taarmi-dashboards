@@ -101,10 +101,6 @@
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span class="text-xs font-medium text-emerald-300">Port 4000 (Jarvis Server)</span>
         </a>
-        <div class="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-purple-500/10 border border-purple-500/20">
-          <span class="w-2 h-2 rounded-full bg-purple-400"></span>
-          <span class="text-xs font-medium text-purple-300">Port 4005 (Sheru Server)</span>
-        </div>
       </div>
     </div>
   </header>
@@ -303,7 +299,7 @@
         category: "engine",
         catLabel: "⚙️ Backend & Launchers",
         badge: "10 scripts",
-        desc: "1-click batch (.bat) and VBScript (.vbs) controllers to start, stop, and restart Jarvis (Port 4000), Sheru (Port 4005), and the 24/7 Reddit Growth daemon.",
+        desc: "1-click batch (.bat) and VBScript (.vbs) controllers to start, stop, and restart Jarvis (Port 4000) and the 24/7 Reddit Growth daemon.",
         path: "launchers/",
         action: "Open Launchers",
         icon: "⚡"
@@ -313,7 +309,7 @@
         category: "engine",
         catLabel: "⚙️ Backend & Launchers",
         badge: "285 files • 7.5 MB",
-        desc: "Core Node.js backend infrastructure: jarvis_server.js, biodata_standalone_server.js, WhatsApp Baileys bridges, headless Reddit poster, and 𝕏 daemons.",
+        desc: "Core Node.js backend infrastructure: jarvis_server.js, WhatsApp Baileys bridges, headless Reddit poster, and 𝕏 daemons.",
         path: "engine/",
         action: "Inspect Engine Code",
         icon: "⚙️"
@@ -333,7 +329,7 @@
         category: "engine",
         catLabel: "⚙️ Backend & Launchers",
         badge: "6 log files • 1.6 MB",
-        desc: "Real-time execution logs, boot events, server errors, and daemon transaction traces for Port 4000 and 4005 services.",
+        desc: "Real-time execution logs, boot events, server errors, and daemon transaction traces for Port 4000 services.",
         path: "logs/",
         action: "View Server Logs",
         icon: "📜"
@@ -377,7 +373,7 @@
         category: "intelligence",
         catLabel: "📈 Intelligence & Data",
         badge: "14k files • 1.7 GB",
-        desc: "Master business databases, including 3-BMG_Sent_Data.xlsx, CRM records, Google Sheet synchronization stores, and credential backups.",
+        desc: "Master business databases, CRM records, browser profiles, and credential backups.",
         path: "data/",
         action: "Open Data Directory",
         icon: "💾"
@@ -471,16 +467,6 @@
         badge: "WhatsApp Auth Store",
         desc: "Multi-device credentials store for the Port 4000 Jarvis WhatsApp Bot (+91 80058 90986). Protected system folder.",
         path: "auth_info_baileys/",
-        action: "Inspect Auth Info",
-        icon: "🔐"
-      },
-      {
-        name: "auth_info_biodata",
-        category: "engine",
-        catLabel: "⚙️ Backend & Launchers",
-        badge: "WhatsApp Auth Store",
-        desc: "Isolated WhatsApp credentials store for the Port 4005 Sheru Biodata Bot (+91 93518 34503). Protected system folder.",
-        path: "auth_info_biodata/",
         action: "Inspect Auth Info",
         icon: "🔐"
       },
