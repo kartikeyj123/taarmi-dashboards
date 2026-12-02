@@ -183,6 +183,7 @@
         <button onclick="filterCategory('creative')" data-cat="creative" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-white">Packaging & Studio (<span id="count-creative">3</span>)</button>
         <button onclick="filterCategory('fleet')" data-cat="fleet" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-white">AI Fleet & Ops (<span id="count-fleet">6</span>)</button>
         <button onclick="filterCategory('personal')" data-cat="personal" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-white">Personal OS (<span id="count-personal">5</span>)</button>
+        <button onclick="filterCategory('archived')" data-cat="archived" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition text-slate-400 hover:text-white">Archived (<span id="count-archived">0</span>)</button>
       </div>
 
       <!-- Search Input -->
@@ -1277,11 +1278,107 @@
     setInterval(updateClock, 1000);
     updateClock();
 
+    let archivedSet = new Set();
+    const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+
+    function initDashboardArchiveButtons() {
+      document.querySelectorAll('.dash-card').forEach(card => {
+        if (card.dataset.dashFile) return;
+        const link = card.querySelector('a[href$=".html"]');
+        const file = link ? link.getAttribute('href').split('/').pop() : '';
+        if (!file) return;
+        card.dataset.dashFile = file;
+
+        const actionBar = link.closest('.border-t') || link.parentElement;
+        if (!actionBar) return;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'archive-btn p-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-400 hover:text-amber-400 border border-slate-800 transition flex items-center gap-1 text-[11px] font-semibold';
+        btn.title = 'Archive dashboard (auto-syncs to live)';
+        btn.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>';
+        btn.addEventListener('click', () => toggleArchiveDashboard(file, btn));
+        actionBar.appendChild(btn);
+      });
+    }
+
+    function syncCardsArchiveVisuals() {
+      document.querySelectorAll('.dash-card').forEach(card => {
+        const file = card.dataset.dashFile;
+        const isArch = !!(file && archivedSet.has(file));
+        card.dataset.archived = isArch ? '1' : '0';
+        const btn = card.querySelector('.archive-btn');
+        if (!btn) return;
+        if (isArch) {
+          btn.title = 'Restore dashboard (auto-syncs to live)';
+          btn.className = 'archive-btn px-2.5 py-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition flex items-center gap-1 text-[11px] font-semibold';
+          btn.innerHTML = '<span>Restore</span>';
+        } else {
+          btn.title = 'Archive dashboard (auto-syncs to live)';
+          btn.className = 'archive-btn p-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-slate-400 hover:text-amber-400 border border-slate-800 transition flex items-center gap-1 text-[11px] font-semibold';
+          btn.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>';
+        }
+      });
+    }
+
+    async function loadArchivedManifest() {
+      try {
+        const url = isLocalHost ? '/api/dashboards/archived' : ('archived_dashboards.json?t=' + Date.now());
+        const res = await fetch(url, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.archived)) {
+            archivedSet = new Set(data.archived);
+          }
+        }
+      } catch {}
+      syncCardsArchiveVisuals();
+      updateCategoryCounts();
+      applyFilters();
+    }
+
+    async function toggleArchiveDashboard(file, btnEl) {
+      if (!isLocalHost) {
+        showToast('Open localhost:4000 to archive & auto-push live');
+        return;
+      }
+      const action = archivedSet.has(file) ? 'unarchive' : 'archive';
+      btnEl.disabled = true;
+      btnEl.style.opacity = '0.5';
+      try {
+        const res = await fetch('/api/dashboards/archive', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ file, action })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'Archive request failed');
+        }
+        archivedSet = new Set(data.archived || []);
+        syncCardsArchiveVisuals();
+        updateCategoryCounts();
+        applyFilters();
+        showToast((data.isArchived ? 'Archived: ' : 'Restored: ') + file + (data.syncedLive ? ' • Synced to live!' : ' • Saved locally'));
+      } catch (err) {
+        showToast('Archive failed: ' + err.message);
+      } finally {
+        btnEl.disabled = false;
+        btnEl.style.opacity = '1';
+      }
+    }
+
     // 2. Category Counts Update
     function updateCategoryCounts() {
       const cards = document.querySelectorAll('.dash-card');
-      const counts = { all: cards.length, amazon: 0, ppc: 0, creative: 0, fleet: 0, personal: 0, ops: 0 };
+      const counts = { all: 0, amazon: 0, ppc: 0, creative: 0, fleet: 0, personal: 0, ops: 0, archived: 0 };
       cards.forEach(card => {
+        const isArch = card.dataset.archived === '1';
+        if (isArch) {
+          counts.archived++;
+          return;
+        }
+        counts.all++;
         const cat = card.dataset.cat;
         if (counts[cat] !== undefined) counts[cat]++;
       });
@@ -1292,7 +1389,8 @@
       const telemetryEl = document.getElementById('telemetry-dashboards');
       if (telemetryEl) telemetryEl.textContent = counts.all + ' Live';
     }
-    updateCategoryCounts();
+    initDashboardArchiveButtons();
+    loadArchivedManifest();
 
     // 3. Category Filter
     let currentCategory = 'all';
@@ -1336,10 +1434,13 @@
 
       cards.forEach(card => {
         const cat = card.dataset.cat;
+        const isArch = card.dataset.archived === '1';
         const tags = (card.dataset.tags || '').toLowerCase();
         const text = card.textContent.toLowerCase();
 
-        const matchesCat = (currentCategory === 'all' || cat === currentCategory);
+        const matchesCat = currentCategory === 'archived'
+          ? isArch
+          : (!isArch && (currentCategory === 'all' || cat === currentCategory));
         const matchesQuery = (!query || tags.includes(query) || text.includes(query));
 
         if (matchesCat && matchesQuery) {
